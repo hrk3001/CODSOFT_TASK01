@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rule-Based Chatbot</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="chat-card" aria-labelledby="chat-title">
+      <header class="chat-header">
+        <div class="header-brand">
+          <div class="bot-avatar" aria-hidden="true">RB</div>
+          <div>
+            <h1 id="chat-title">Rule-Based Chatbot</h1>
+            <p class="bot-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Linear pipeline &bull; Regex intent engine</span>
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="open-qa-btn" class="secondary-btn primary-outline-btn">Add Q&amp;A</button>
+          <button type="button" id="reset-btn" class="secondary-btn">New Chat</button>
+        </div>
+      </header>
+
+      <div class="pipeline-strip" aria-label="Last message pipeline state">
+        <div class="pipeline-step">
+          <span class="step-label">Cleaned</span>
+          <code id="trace-cleaned" class="step-value">—</code>
+        </div>
+        <span class="step-arrow" aria-hidden="true">&rarr;</span>
+        <div class="pipeline-step">
+          <span class="step-label">Intent</span>
+          <code id="trace-intent" class="step-value">—</code>
+        </div>
+        <span class="step-arrow" aria-hidden="true">&rarr;</span>
+        <div class="pipeline-step">
+          <span class="step-label">Memory</span>
+          <code id="trace-memory" class="step-value">{}</code>
+        </div>
+      </div>
+
+      <div
+        id="messages"
+        class="messages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        tabindex="0"
+        aria-label="Conversation history"
+      >
+        <article class="msg msg-bot">
+          <div class="msg-bubble">
+            Hello! I am a rule-based chatbot. Try asking about opening hours, telling me your name, typing <code>help</code>, or click <strong>Add Q&amp;A</strong> to teach me new questions.
+          </div>
+          <div class="msg-meta">intent: greeting</div>
+        </article>
+      </div>
+
+      <div id="quick-prompts" class="quick-prompts" aria-label="Sample prompts">
+        <button type="button" class="chip" data-prompt="Hello!!">Hello!!</button>
+        <button type="button" class="chip" data-prompt="What are your opening hours?">Opening hours?</button>
+        <button type="button" class="chip" data-prompt="My name is Priya">My name is Priya</button>
+        <button type="button" class="chip" data-prompt="What is my name?">What is my name?</button>
+        <button type="button" class="chip" data-prompt="Can you recommend a good movie?">Unknown query</button>
+        <button type="button" class="chip" data-prompt="help">Help</button>
+      </div>
+
+      <form id="chat-form" class="composer" action="/api/chat" method="POST">
+        <label for="chat-input" class="visually-hidden">Type your message</label>
+        <input
+          id="chat-input"
+          name="message"
+          type="text"
+          placeholder="Type a message..."
+          autocomplete="off"
+          enterkeyhint="send"
+          required
+        >
+        <button type="submit" id="send-btn" class="send-btn">Send</button>
+      </form>
+      <div id="live-status" class="visually-hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <dialog id="qa-dialog" class="qa-dialog" aria-labelledby="qa-dialog-title">
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <h1 id="qa-dialog-title" class="dialog-title">Add Custom Q&amp;A</h1>
+        <button type="button" id="close-qa-btn" class="icon-close-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="qa-form" class="qa-form" action="/api/rules" method="POST">
+        <div class="form-field">
+          <label for="qa-phrases">Question or keywords <span aria-hidden="true">*</span></label>
+          <input
+            id="qa-phrases"
+            name="phrases"
+            type="text"
+            placeholder="e.g. where are you, address, location"
+            aria-describedby="qa-phrases-hint"
+            autofocus
+            required
+          >
+          <span id="qa-phrases-hint" class="field-hint">Separate multiple matching phrases with commas.</span>
+        </div>
+
+        <div class="form-field">
+          <label for="qa-response">Bot reply <span aria-hidden="true">*</span></label>
+          <textarea
+            id="qa-response"
+            name="response"
+            rows="3"
+            placeholder="e.g. We are located at 123 Main Street."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="qa-intent">Intent name (optional)</label>
+          <input
+            id="qa-intent"
+            name="intent"
+            type="text"
+            placeholder="Auto-generated if left blank (e.g. location)"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+          >
+        </div>
+
+        <div id="qa-error" class="form-error" role="alert" hidden></div>
+
+        <div class="dialog-actions">
+          <button type="button" id="qa-cancel-btn" class="secondary-btn">Cancel</button>
+          <button type="submit" id="qa-save-btn" class="send-btn">Save Q&amp;A</button>
+        </div>
+      </form>
+
+      <section class="saved-rules-section" aria-labelledby="saved-rules-title">
+        <h2 id="saved-rules-title" class="saved-rules-title">Saved Custom Q&amp;As</h2>
+        <div id="saved-rules-list" class="saved-rules-list"></div>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
