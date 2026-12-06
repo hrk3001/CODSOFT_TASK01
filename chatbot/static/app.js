@@ -2,6 +2,7 @@ const form = document.getElementById("chat-form");
 const input = document.getElementById("chat-input");
 const sendBtn = document.getElementById("send-btn");
 const resetBtn = document.getElementById("reset-btn");
+const themeToggleBtn = document.getElementById("theme-toggle-btn");
 const messagesEl = document.getElementById("messages");
 const liveStatusEl = document.getElementById("live-status");
 const traceCleanedEl = document.getElementById("trace-cleaned");
@@ -24,21 +25,78 @@ const savedRulesListEl = document.getElementById("saved-rules-list");
 let sessionId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
 let isSubmitting = false;
 
+const THEME_STORAGE_KEY = "chatbot-theme";
+const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+function getEffectiveTheme() {
+  const stored = localStorage.getItem(THEME_STORAGE_KEY);
+  if (stored === "light" || stored === "dark") {
+    return stored;
+  }
+  return darkMediaQuery.matches ? "dark" : "light";
+}
+
+function applyTheme(theme, persist = false) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const isDark = theme === "dark";
+  themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+  themeToggleBtn.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+  if (persist) {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }
+}
+
+applyTheme(getEffectiveTheme());
+
+darkMediaQuery.addEventListener("change", (event) => {
+  if (!localStorage.getItem(THEME_STORAGE_KEY)) {
+    applyTheme(event.matches ? "dark" : "light");
+  }
+});
+
+themeToggleBtn.addEventListener("click", () => {
+  const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+  applyTheme(next, true);
+});
+
+function formatTimestamp() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
 function appendMessage(role, text, metaText = "", isFallback = false) {
   const article = document.createElement("article");
   article.className = `msg msg-${role}${isFallback ? " is-fallback" : ""}`;
 
+  const row = document.createElement("div");
+  row.className = "msg-row";
+
+  if (role === "bot") {
+    const avatar = document.createElement("span");
+    avatar.className = "msg-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = "Bot";
+    row.appendChild(avatar);
+  }
+
   const bubble = document.createElement("div");
   bubble.className = "msg-bubble";
-  bubble.textContent = text;
-  article.appendChild(bubble);
+  bubble.textContent = isFallback ? `Note: ${text}` : text;
+  row.appendChild(bubble);
+  article.appendChild(row);
 
+  const metaParts = [];
   if (metaText) {
-    const meta = document.createElement("div");
-    meta.className = "msg-meta";
-    meta.textContent = metaText;
-    article.appendChild(meta);
+    metaParts.push(metaText);
   }
+  metaParts.push(formatTimestamp());
+
+  const meta = document.createElement("div");
+  meta.className = "msg-meta";
+  meta.textContent = metaParts.join(" · ");
+  article.appendChild(meta);
 
   messagesEl.appendChild(article);
   messagesEl.scrollTop = messagesEl.scrollHeight;

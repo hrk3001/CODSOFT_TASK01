@@ -3,7 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Rule-Based Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  >
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -11,41 +18,74 @@
     <section class="chat-card" aria-labelledby="chat-title">
       <header class="chat-header">
         <div class="header-brand">
-          <div class="bot-avatar" aria-hidden="true">RB</div>
-          <div>
+          <div class="bot-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 8V4H8" />
+              <rect width="16" height="12" x="4" y="8" rx="3" />
+              <path d="M2 14h2" />
+              <path d="M20 14h2" />
+              <path d="M15 13v2" />
+              <path d="M9 13v2" />
+            </svg>
+          </div>
+          <div class="brand-copy">
             <h1 id="chat-title">Rule-Based Chatbot</h1>
             <p class="bot-status">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Linear pipeline &bull; Regex intent engine</span>
+              <span>Linear NLP pipeline &bull; Regex intent engine</span>
             </p>
           </div>
         </div>
         <div class="header-actions">
-          <button type="button" id="open-qa-btn" class="secondary-btn primary-outline-btn">Add Q&amp;A</button>
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="icon-btn"
+            aria-label="Toggle color theme"
+            aria-pressed="false"
+            title="Switch light/dark theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+          <button type="button" id="open-qa-btn" class="secondary-btn primary-outline-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Add Q&amp;A</span>
+          </button>
           <button type="button" id="reset-btn" class="secondary-btn">New Chat</button>
         </div>
       </header>
 
       <div class="pipeline-strip" aria-label="Last message pipeline state">
-        <div class="pipeline-step">
-          <span class="step-label">Cleaned</span>
-          <code id="trace-cleaned" class="step-value">—</code>
-        </div>
-        <span class="step-arrow" aria-hidden="true">&rarr;</span>
-        <div class="pipeline-step">
-          <span class="step-label">Intent</span>
-          <code id="trace-intent" class="step-value">—</code>
-        </div>
-        <span class="step-arrow" aria-hidden="true">&rarr;</span>
-        <div class="pipeline-step">
-          <span class="step-label">Memory</span>
-          <code id="trace-memory" class="step-value">{}</code>
+        <span class="pipeline-badge">Pipeline</span>
+        <div class="pipeline-steps">
+          <div class="pipeline-step">
+            <span class="step-label">Cleaned</span>
+            <code id="trace-cleaned" class="step-value">—</code>
+          </div>
+          <span class="step-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipeline-step">
+            <span class="step-label">Intent</span>
+            <code id="trace-intent" class="step-value">—</code>
+          </div>
+          <span class="step-arrow" aria-hidden="true">&rarr;</span>
+          <div class="pipeline-step">
+            <span class="step-label">Memory</span>
+            <code id="trace-memory" class="step-value">{}</code>
+          </div>
         </div>
       </div>
 
       <div
         id="messages"
-        class="messages"
+        class="messages scroller"
         role="log"
         aria-live="polite"
         aria-relevant="additions"
@@ -53,14 +93,18 @@
         aria-label="Conversation history"
       >
         <article class="msg msg-bot">
-          <div class="msg-bubble">
-            Hello! I am a rule-based chatbot. Try asking about opening hours, telling me your name, typing <code>help</code>, or click <strong>Add Q&amp;A</strong> to teach me new questions.
+          <div class="msg-row">
+            <span class="msg-avatar" aria-hidden="true">Bot</span>
+            <div class="msg-bubble">
+              Hello! I am a rule-based chatbot. Ask about opening hours, tell me your name, type <code>help</code>, or click <strong>Add Q&amp;A</strong> to teach me new questions.
+            </div>
           </div>
           <div class="msg-meta">intent: greeting</div>
         </article>
       </div>
 
       <div id="quick-prompts" class="quick-prompts" aria-label="Sample prompts">
+        <span class="prompts-label">Try asking</span>
         <button type="button" class="chip" data-prompt="Hello!!">Hello!!</button>
         <button type="button" class="chip" data-prompt="What are your opening hours?">Opening hours?</button>
         <button type="button" class="chip" data-prompt="My name is Priya">My name is Priya</button>
@@ -75,12 +119,18 @@
           id="chat-input"
           name="message"
           type="text"
-          placeholder="Type a message..."
+          placeholder="Ask a question or type 'help'..."
           autocomplete="off"
           enterkeyhint="send"
           required
         >
-        <button type="submit" id="send-btn" class="send-btn">Send</button>
+        <button type="submit" id="send-btn" class="send-btn">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
       </form>
       <div id="live-status" class="visually-hidden" role="status" aria-live="polite"></div>
     </section>
@@ -89,7 +139,10 @@
   <dialog id="qa-dialog" class="qa-dialog" aria-labelledby="qa-dialog-title">
     <div class="dialog-panel">
       <div class="dialog-header">
-        <h1 id="qa-dialog-title" class="dialog-title">Add Custom Q&amp;A</h1>
+        <div>
+          <h1 id="qa-dialog-title" class="dialog-title">Add Custom Q&amp;A</h1>
+          <p class="dialog-subtitle">Saved to <code>custom_rules.json</code> and active immediately.</p>
+        </div>
         <button type="button" id="close-qa-btn" class="icon-close-btn" aria-label="Close dialog">&times;</button>
       </div>
 
@@ -142,7 +195,7 @@
 
       <section class="saved-rules-section" aria-labelledby="saved-rules-title">
         <h2 id="saved-rules-title" class="saved-rules-title">Saved Custom Q&amp;As</h2>
-        <div id="saved-rules-list" class="saved-rules-list"></div>
+        <div id="saved-rules-list" class="saved-rules-list scroller"></div>
       </section>
     </div>
   </dialog>
