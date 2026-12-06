@@ -94,6 +94,7 @@ class ChatRequestHandler(BaseHTTPRequestHandler):
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", mime_type)
         self.send_header("Content-Length", str(len(content)))
+        self.send_header("Cache-Control", "no-cache")
         self.end_headers()
         self.wfile.write(content)
 
@@ -106,7 +107,7 @@ class ChatRequestHandler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             self._serve_static("index.html")
-        elif path in ("/styles.css", "/app.js", "/robot.png", "/robot.jpg", "/bot-avatar.svg"):
+        elif path in ("/styles.css", "/app.js"):
             self._serve_static(path.lstrip("/"))
         elif path == "/api/rules":
             self._send_json(

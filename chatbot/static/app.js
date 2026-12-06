@@ -68,14 +68,16 @@ function appendMessage(role, text, metaText = "", isFallback = false) {
   row.className = "msg-row";
 
   if (role === "bot") {
-    const avatar = document.createElement("img");
-    avatar.src = "/bot-avatar.svg";
-    avatar.alt = "";
-    avatar.width = 24;
-    avatar.height = 24;
-    avatar.className = "msg-avatar-img";
-    avatar.setAttribute("aria-hidden", "true");
-    row.appendChild(avatar);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 64 64");
+    svg.setAttribute("width", "24");
+    svg.setAttribute("height", "24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.classList.add("msg-avatar-img");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#bot-head-icon");
+    svg.appendChild(use);
+    row.appendChild(svg);
   }
 
   const bubble = document.createElement("div");

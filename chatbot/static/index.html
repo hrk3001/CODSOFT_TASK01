@@ -11,15 +11,53 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   >
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Reusable crisp SVG robot-head symbol for avatars -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
+    <defs>
+      <radialGradient id="rbBg" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#144d5e" />
+        <stop offset="100%" stop-color="#071a22" />
+      </radialGradient>
+      <linearGradient id="rbShell" x1="15%" y1="10%" x2="85%" y2="90%">
+        <stop offset="0%" stop-color="#e3f7ff" />
+        <stop offset="50%" stop-color="#7fe0fa" />
+        <stop offset="100%" stop-color="#2c8fb2" />
+      </linearGradient>
+      <linearGradient id="rbVisor" x1="20%" y1="15%" x2="80%" y2="85%">
+        <stop offset="0%" stop-color="#0e2c38" />
+        <stop offset="100%" stop-color="#041218" />
+      </linearGradient>
+      <linearGradient id="rbCyan" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#a5ebfd" />
+        <stop offset="100%" stop-color="#359ab9" />
+      </linearGradient>
+    </defs>
+    <symbol id="bot-head-icon" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="31" fill="url(#rbBg)" />
+      <path d="M13 33C13 20.5 21.5 11.5 32 11.5C42.5 11.5 51 20.5 51 33" fill="none" stroke="#6ed7f5" stroke-width="3.5" stroke-linecap="round" />
+      <rect x="8.5" y="25" width="7" height="15" rx="3.5" fill="url(#rbCyan)" />
+      <rect x="48.5" y="25" width="7" height="15" rx="3.5" fill="url(#rbCyan)" />
+      <rect x="14" y="16" width="36" height="32" rx="14" fill="url(#rbShell)" />
+      <rect x="18.5" y="22.5" width="27" height="20" rx="8.5" fill="url(#rbVisor)" stroke="#9ae8fc" stroke-opacity="0.35" stroke-width="1" />
+      <circle cx="25.5" cy="31.5" r="3.6" fill="#67d4f5" />
+      <circle cx="38.5" cy="31.5" r="3.6" fill="#67d4f5" />
+      <circle cx="26.7" cy="30.2" r="1.3" fill="#ffffff" />
+      <circle cx="39.7" cy="30.2" r="1.3" fill="#ffffff" />
+      <path d="M28.5 37.2C30.3 39 33.7 39 35.5 37.2" fill="none" stroke="#67d4f5" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
   <main class="app-shell">
     <section class="chat-card" aria-labelledby="chat-title">
       <header class="chat-header">
         <div class="header-brand">
           <div class="mini-bot-badge" aria-hidden="true">
-            <img src="/bot-avatar.svg" alt="" width="34" height="34">
+            <svg viewBox="0 0 64 64" width="34" height="34">
+              <use href="#bot-head-icon" />
+            </svg>
           </div>
           <div class="brand-copy">
             <span class="greeting-kicker">Rule-Based Assistant</span>
@@ -70,13 +108,60 @@
       <section class="mascot-hero" aria-label="Assistant overview">
         <div class="robot-figure-wrap">
           <div class="robot-glow" aria-hidden="true"></div>
-          <img
-            src="/robot.jpg"
-            alt="Cute cyan robot assistant figure"
+          <!-- Cute 3D-shaded full-body cyan robot mascot (inline SVG, always crisp & transparent) -->
+          <svg
             class="robot-figure"
+            viewBox="0 0 120 132"
             width="88"
-            height="88"
+            height="96"
+            role="img"
+            aria-label="Cute cyan robot mascot figure"
           >
+            <!-- Soft ground shadow -->
+            <ellipse cx="60" cy="124" rx="26" ry="5" fill="#020d12" fill-opacity="0.45" />
+            <!-- Headphone band -->
+            <path d="M25 46C25 22 40 10 60 10C80 10 95 22 95 46" fill="none" stroke="url(#rbCyan)" stroke-width="6" stroke-linecap="round" />
+            <!-- Left & right ear cups -->
+            <rect x="16" y="34" width="12" height="24" rx="6" fill="url(#rbCyan)" />
+            <rect x="92" y="34" width="12" height="24" rx="6" fill="url(#rbCyan)" />
+            <rect x="19" y="39" width="4" height="14" rx="2" fill="#d9f6ff" fill-opacity="0.5" />
+            <rect x="97" y="39" width="4" height="14" rx="2" fill="#d9f6ff" fill-opacity="0.5" />
+            <!-- Left & right spring arms -->
+            <path d="M34 74C25 77 22 86 24 95" fill="none" stroke="#53bddc" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 4" />
+            <path d="M86 74C95 77 98 86 96 95" fill="none" stroke="#53bddc" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 4" />
+            <!-- Hands -->
+            <circle cx="24" cy="98" r="6" fill="url(#rbShell)" />
+            <circle cx="96" cy="98" r="6" fill="url(#rbShell)" />
+            <!-- Left & right spring legs -->
+            <line x1="48" y1="98" x2="48" y2="114" stroke="#53bddc" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 4" />
+            <line x1="72" y1="98" x2="72" y2="114" stroke="#53bddc" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 4" />
+            <!-- Boots -->
+            <rect x="38" y="111" width="18" height="10" rx="5" fill="url(#rbShell)" />
+            <rect x="64" y="111" width="18" height="10" rx="5" fill="url(#rbShell)" />
+            <!-- Neck -->
+            <rect x="52" y="61" width="16" height="8" rx="3" fill="#2c8fb2" />
+            <!-- Torso -->
+            <rect x="36" y="67" width="48" height="35" rx="14" fill="url(#rbShell)" />
+            <!-- Chest badge -->
+            <rect x="46" y="75" width="28" height="15" rx="6" fill="url(#rbVisor)" stroke="#9ae8fc" stroke-opacity="0.4" stroke-width="1" />
+            <circle cx="54" cy="82.5" r="2.5" fill="#67d4f5" />
+            <circle cx="66" cy="82.5" r="2.5" fill="#67d4f5" />
+            <!-- Head shell -->
+            <rect x="26" y="16" width="68" height="48" rx="22" fill="url(#rbShell)" />
+            <!-- Specular top highlight -->
+            <ellipse cx="52" cy="23" rx="18" ry="4" fill="#ffffff" fill-opacity="0.45" />
+            <!-- Visor screen -->
+            <rect x="34" y="27" width="52" height="30" rx="12" fill="url(#rbVisor)" stroke="#a8ecfe" stroke-opacity="0.4" stroke-width="1.2" />
+            <!-- Expressive eyes -->
+            <circle cx="48" cy="40" r="6" fill="#0d2a36" />
+            <circle cx="72" cy="40" r="6" fill="#0d2a36" />
+            <circle cx="48" cy="40" r="4.6" fill="#67d4f5" />
+            <circle cx="72" cy="40" r="4.6" fill="#67d4f5" />
+            <circle cx="49.7" cy="38.2" r="1.8" fill="#ffffff" />
+            <circle cx="73.7" cy="38.2" r="1.8" fill="#ffffff" />
+            <!-- Smile -->
+            <path d="M54 48.5C57.5 52 62.5 52 66 48.5" fill="none" stroke="#67d4f5" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
         </div>
         <div class="hero-copy">
           <h1 id="chat-title">How Can I Assist You Today?</h1>
@@ -147,7 +232,9 @@
       >
         <article class="msg msg-bot">
           <div class="msg-row">
-            <img src="/bot-avatar.svg" alt="" class="msg-avatar-img" width="24" height="24" aria-hidden="true">
+            <svg class="msg-avatar-img" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+              <use href="#bot-head-icon" />
+            </svg>
             <div class="msg-bubble">
               Hello! Pick a card above, ask a question, or tap <strong>Add Q&amp;A</strong> to teach me new replies.
             </div>
@@ -248,6 +335,6 @@
     </div>
   </dialog>
 
-  <script src="/app.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
