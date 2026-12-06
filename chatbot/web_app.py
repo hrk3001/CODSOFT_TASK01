@@ -36,6 +36,9 @@ _MIME_TYPES = {
     ".css": "text/css; charset=utf-8",
     ".js": "application/javascript; charset=utf-8",
     ".json": "application/json; charset=utf-8",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".svg": "image/svg+xml",
 }
 
 _SESSIONS: Dict[str, RuleBasedChatbot] = {}
@@ -103,7 +106,7 @@ class ChatRequestHandler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             self._serve_static("index.html")
-        elif path in ("/styles.css", "/app.js"):
+        elif path in ("/styles.css", "/app.js", "/robot.png", "/robot.jpg"):
             self._serve_static(path.lstrip("/"))
         elif path == "/api/rules":
             self._send_json(

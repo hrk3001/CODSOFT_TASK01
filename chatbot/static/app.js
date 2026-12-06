@@ -3,6 +3,7 @@ const input = document.getElementById("chat-input");
 const sendBtn = document.getElementById("send-btn");
 const resetBtn = document.getElementById("reset-btn");
 const themeToggleBtn = document.getElementById("theme-toggle-btn");
+const bentoGridEl = document.getElementById("bento-grid");
 const messagesEl = document.getElementById("messages");
 const liveStatusEl = document.getElementById("live-status");
 const traceCleanedEl = document.getElementById("trace-cleaned");
@@ -25,15 +26,14 @@ const savedRulesListEl = document.getElementById("saved-rules-list");
 let sessionId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
 let isSubmitting = false;
 
-const THEME_STORAGE_KEY = "chatbot-theme";
-const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+const THEME_STORAGE_KEY = "chatbot-theme-v2";
 
 function getEffectiveTheme() {
   const stored = localStorage.getItem(THEME_STORAGE_KEY);
   if (stored === "light" || stored === "dark") {
     return stored;
   }
-  return darkMediaQuery.matches ? "dark" : "light";
+  return "dark";
 }
 
 function applyTheme(theme, persist = false) {
@@ -50,12 +50,6 @@ function applyTheme(theme, persist = false) {
 }
 
 applyTheme(getEffectiveTheme());
-
-darkMediaQuery.addEventListener("change", (event) => {
-  if (!localStorage.getItem(THEME_STORAGE_KEY)) {
-    applyTheme(event.matches ? "dark" : "light");
-  }
-});
 
 themeToggleBtn.addEventListener("click", () => {
   const next = getEffectiveTheme() === "dark" ? "light" : "dark";
@@ -74,10 +68,13 @@ function appendMessage(role, text, metaText = "", isFallback = false) {
   row.className = "msg-row";
 
   if (role === "bot") {
-    const avatar = document.createElement("span");
-    avatar.className = "msg-avatar";
+    const avatar = document.createElement("img");
+    avatar.src = "/robot.jpg";
+    avatar.alt = "";
+    avatar.width = 24;
+    avatar.height = 24;
+    avatar.className = "msg-avatar-img";
     avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = "Bot";
     row.appendChild(avatar);
   }
 
@@ -116,6 +113,9 @@ async function sendMessage(rawText) {
 
   isSubmitting = true;
   sendBtn.disabled = true;
+  if (bentoGridEl) {
+    bentoGridEl.hidden = true;
+  }
   appendMessage("user", message);
   input.value = "";
 
@@ -281,6 +281,17 @@ input.addEventListener("keydown", (event) => {
   }
 });
 
+if (bentoGridEl) {
+  bentoGridEl.addEventListener("click", (event) => {
+    const card = event.target.closest(".bento-card[data-prompt]");
+    if (!card) {
+      return;
+    }
+    const prompt = card.getAttribute("data-prompt") || "";
+    sendMessage(prompt);
+  });
+}
+
 quickPromptsEl.addEventListener("click", (event) => {
   const button = event.target.closest(".chip[data-prompt]");
   if (!button) {
@@ -302,9 +313,12 @@ resetBtn.addEventListener("click", async () => {
   }
 
   messagesEl.replaceChildren();
+  if (bentoGridEl) {
+    bentoGridEl.hidden = false;
+  }
   appendMessage(
     "bot",
-    "Session reset. Ask about opening hours, tell me your name, or type 'help'.",
+    "Session reset. Pick a card above, ask a question, or tap Add Q&A.",
     "intent: greeting"
   );
   updatePipelineTrace({ preprocessed: "—", intent: "—", memory: {} });

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>Rule-Based Chatbot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,21 +18,14 @@
     <section class="chat-card" aria-labelledby="chat-title">
       <header class="chat-header">
         <div class="header-brand">
-          <div class="bot-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 8V4H8" />
-              <rect width="16" height="12" x="4" y="8" rx="3" />
-              <path d="M2 14h2" />
-              <path d="M20 14h2" />
-              <path d="M15 13v2" />
-              <path d="M9 13v2" />
-            </svg>
+          <div class="mini-bot-badge" aria-hidden="true">
+            <img src="/robot.jpg" alt="" width="34" height="34">
           </div>
           <div class="brand-copy">
-            <h1 id="chat-title">Rule-Based Chatbot</h1>
+            <span class="greeting-kicker">Rule-Based Assistant</span>
             <p class="bot-status">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Linear NLP pipeline &bull; Regex intent engine</span>
+              <span>Online &bull; Regex Pipeline</span>
             </p>
           </div>
         </div>
@@ -40,46 +33,106 @@
           <button
             type="button"
             id="theme-toggle-btn"
-            class="icon-btn"
-            aria-label="Toggle color theme"
-            aria-pressed="false"
+            class="circle-icon-btn"
+            aria-label="Switch to light theme"
+            aria-pressed="true"
             title="Switch light/dark theme"
           >
-            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
           </button>
-          <button type="button" id="open-qa-btn" class="secondary-btn primary-outline-btn">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" id="open-qa-btn" class="pill-action-btn" title="Add custom question and answer">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14" />
             </svg>
             <span>Add Q&amp;A</span>
           </button>
-          <button type="button" id="reset-btn" class="secondary-btn">New Chat</button>
+          <button
+            type="button"
+            id="reset-btn"
+            class="circle-icon-btn"
+            aria-label="New chat"
+            title="New chat"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
         </div>
       </header>
 
-      <div class="pipeline-strip" aria-label="Last message pipeline state">
-        <span class="pipeline-badge">Pipeline</span>
-        <div class="pipeline-steps">
-          <div class="pipeline-step">
-            <span class="step-label">Cleaned</span>
-            <code id="trace-cleaned" class="step-value">—</code>
+      <section class="mascot-hero" aria-label="Assistant overview">
+        <div class="robot-figure-wrap">
+          <div class="robot-glow" aria-hidden="true"></div>
+          <img
+            src="/robot.jpg"
+            alt="Cute cyan robot assistant figure"
+            class="robot-figure"
+            width="88"
+            height="88"
+          >
+        </div>
+        <div class="hero-copy">
+          <h1 id="chat-title">How Can I Assist You Today?</h1>
+          <div class="pipeline-strip" aria-label="Last message pipeline state">
+            <span class="step-pill">
+              <span class="step-label">Clean</span>
+              <code id="trace-cleaned" class="step-value">—</code>
+            </span>
+            <span class="step-arrow" aria-hidden="true">&rarr;</span>
+            <span class="step-pill">
+              <span class="step-label">Intent</span>
+              <code id="trace-intent" class="step-value">—</code>
+            </span>
+            <span class="step-arrow" aria-hidden="true">&rarr;</span>
+            <span class="step-pill">
+              <span class="step-label">Mem</span>
+              <code id="trace-memory" class="step-value">{}</code>
+            </span>
           </div>
-          <span class="step-arrow" aria-hidden="true">&rarr;</span>
-          <div class="pipeline-step">
-            <span class="step-label">Intent</span>
-            <code id="trace-intent" class="step-value">—</code>
-          </div>
-          <span class="step-arrow" aria-hidden="true">&rarr;</span>
-          <div class="pipeline-step">
-            <span class="step-label">Memory</span>
-            <code id="trace-memory" class="step-value">{}</code>
-          </div>
+        </div>
+      </section>
+
+      <div id="bento-grid" class="bento-grid" aria-label="Quick topics">
+        <button type="button" class="bento-card bento-card-featured" data-prompt="Hello!!">
+          <span class="bento-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </span>
+          <span class="bento-title">Chat with bot</span>
+          <span class="bento-desc">Start a quick greeting &amp; test rules</span>
+          <span class="bento-cta">Ask now</span>
+        </button>
+
+        <div class="bento-stack">
+          <button type="button" class="bento-card" data-prompt="What are your opening hours?">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <span class="bento-title">Opening hours</span>
+            <span class="bento-desc">Check today's timings</span>
+          </button>
+
+          <button type="button" class="bento-card" data-prompt="My name is Priya">
+            <span class="bento-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </span>
+            <span class="bento-title">Remember name</span>
+            <span class="bento-desc">Test session memory</span>
+          </button>
         </div>
       </div>
 
@@ -94,20 +147,16 @@
       >
         <article class="msg msg-bot">
           <div class="msg-row">
-            <span class="msg-avatar" aria-hidden="true">Bot</span>
+            <img src="/robot.jpg" alt="" class="msg-avatar-img" width="24" height="24" aria-hidden="true">
             <div class="msg-bubble">
-              Hello! I am a rule-based chatbot. Ask about opening hours, tell me your name, type <code>help</code>, or click <strong>Add Q&amp;A</strong> to teach me new questions.
+              Hello! Pick a card above, ask a question, or tap <strong>Add Q&amp;A</strong> to teach me new replies.
             </div>
           </div>
           <div class="msg-meta">intent: greeting</div>
         </article>
       </div>
 
-      <div id="quick-prompts" class="quick-prompts" aria-label="Sample prompts">
-        <span class="prompts-label">Try asking</span>
-        <button type="button" class="chip" data-prompt="Hello!!">Hello!!</button>
-        <button type="button" class="chip" data-prompt="What are your opening hours?">Opening hours?</button>
-        <button type="button" class="chip" data-prompt="My name is Priya">My name is Priya</button>
+      <div id="quick-prompts" class="quick-prompts scroller" aria-label="Sample prompts">
         <button type="button" class="chip" data-prompt="What is my name?">What is my name?</button>
         <button type="button" class="chip" data-prompt="Can you recommend a good movie?">Unknown query</button>
         <button type="button" class="chip" data-prompt="help">Help</button>
@@ -119,14 +168,13 @@
           id="chat-input"
           name="message"
           type="text"
-          placeholder="Ask a question or type 'help'..."
+          placeholder="Ask anything or type 'help'..."
           autocomplete="off"
           enterkeyhint="send"
           required
         >
-        <button type="submit" id="send-btn" class="send-btn">
-          <span>Send</span>
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="submit" id="send-btn" class="send-circle-btn" aria-label="Send message" title="Send">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" />
             <path d="m12 5 7 7-7 7" />
           </svg>
@@ -141,9 +189,9 @@
       <div class="dialog-header">
         <div>
           <h1 id="qa-dialog-title" class="dialog-title">Add Custom Q&amp;A</h1>
-          <p class="dialog-subtitle">Saved to <code>custom_rules.json</code> and active immediately.</p>
+          <p class="dialog-subtitle">Saved to <code>custom_rules.json</code> &bull; active immediately</p>
         </div>
-        <button type="button" id="close-qa-btn" class="icon-close-btn" aria-label="Close dialog">&times;</button>
+        <button type="button" id="close-qa-btn" class="circle-icon-btn" aria-label="Close dialog">&times;</button>
       </div>
 
       <form id="qa-form" class="qa-form" action="/api/rules" method="POST">
@@ -178,7 +226,7 @@
             id="qa-intent"
             name="intent"
             type="text"
-            placeholder="Auto-generated if left blank (e.g. location)"
+            placeholder="Auto-generated if left blank"
             autocorrect="off"
             autocapitalize="none"
             spellcheck="false"
@@ -189,7 +237,7 @@
 
         <div class="dialog-actions">
           <button type="button" id="qa-cancel-btn" class="secondary-btn">Cancel</button>
-          <button type="submit" id="qa-save-btn" class="send-btn">Save Q&amp;A</button>
+          <button type="submit" id="qa-save-btn" class="cyan-pill-btn">Save Q&amp;A</button>
         </div>
       </form>
 
