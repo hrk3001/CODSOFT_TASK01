@@ -106,7 +106,7 @@ class ChatRequestHandler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             self._serve_static("index.html")
-        elif path in ("/styles.css", "/app.js", "/robot.png", "/robot.jpg"):
+        elif path in ("/styles.css", "/app.js", "/robot.png", "/robot.jpg", "/bot-avatar.svg"):
             self._serve_static(path.lstrip("/"))
         elif path == "/api/rules":
             self._send_json(

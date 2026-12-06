@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#144d5e" />
+      <stop offset="100%" stop-color="#071a22" />
+    </radialGradient>
+    <linearGradient id="headShell" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d8f4ff" />
+      <stop offset="55%" stop-color="#7fdcf7" />
+      <stop offset="100%" stop-color="#369ec0" />
+    </linearGradient>
+    <linearGradient id="visor" x1="20" y1="22" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d2a36" />
+      <stop offset="100%" stop-color="#05131a" />
+    </linearGradient>
+    <linearGradient id="earCup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9ee8fc" />
+      <stop offset="100%" stop-color="#3b9dbb" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#bgGlow)" />
+  <!-- Headband arc -->
+  <path d="M13 33C13 20.5 21.5 11.5 32 11.5C42.5 11.5 51 20.5 51 33" stroke="#6ed7f5" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Side ear cups -->
+  <rect x="8.5" y="25" width="7" height="15" rx="3.5" fill="url(#earCup)" />
+  <rect x="48.5" y="25" width="7" height="15" rx="3.5" fill="url(#earCup)" />
+  <!-- Robot head -->
+  <rect x="14" y="16" width="36" height="32" rx="14" fill="url(#headShell)" />
+  <!-- Dark glossy visor -->
+  <rect x="18.5" y="22.5" width="27" height="20" rx="8.5" fill="url(#visor)" stroke="#9ae8fc" stroke-opacity="0.35" stroke-width="1" />
+  <!-- Glossy eyes -->
+  <circle cx="25.5" cy="31.5" r="3.6" fill="#67d4f5" />
+  <circle cx="38.5" cy="31.5" r="3.6" fill="#67d4f5" />
+  <circle cx="26.7" cy="30.2" r="1.3" fill="#ffffff" />
+  <circle cx="39.7" cy="30.2" r="1.3" fill="#ffffff" />
+  <!-- Cute smile -->
+  <path d="M28.5 37.2C30.3 39 33.7 39 35.5 37.2" stroke="#67d4f5" stroke-width="2" stroke-linecap="round" />
+</svg>

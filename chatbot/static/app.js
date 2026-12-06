@@ -69,7 +69,7 @@ function appendMessage(role, text, metaText = "", isFallback = false) {
 
   if (role === "bot") {
     const avatar = document.createElement("img");
-    avatar.src = "/robot.jpg";
+    avatar.src = "/bot-avatar.svg";
     avatar.alt = "";
     avatar.width = 24;
     avatar.height = 24;
